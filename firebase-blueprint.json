@@ -1,0 +1,523 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Product category shown in the KRAMA storefront navigation and admin dashboard.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "displayOrder": {
+          "type": "number",
+          "description": "Display sort order in the storefront category strip."
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 450000
+        },
+        "searchPlaceholder": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "displayOrder", "visible", "searchPlaceholder", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Fashion product item with color variants, size stock, and display flags.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "price": {
+          "type": "number"
+        },
+        "categoryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 450000
+        },
+        "colors": {
+          "type": "array",
+          "description": "Bounded list of up to 10 color variant maps."
+        },
+        "stockBySize": {
+          "type": "object",
+          "description": "Stock counts keyed by S, M, L, XL, XXL."
+        },
+        "isNew": {
+          "type": "boolean"
+        },
+        "isPopular": {
+          "type": "boolean"
+        },
+        "isDarkCard": {
+          "type": "boolean"
+        },
+        "styleCount": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "price", "categoryId", "description", "colors", "stockBySize", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Global storefront branding, KHQR payment display, promotion banner, and store contact details.",
+      "type": "object",
+      "properties": {
+        "storeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "khqrMerchantName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "logoUrl": {
+          "type": "string",
+          "maxLength": 450000
+        },
+        "logoFont": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "customFonts": {
+          "type": "array",
+          "description": "Bounded list of up to 10 custom brand font definitions."
+        },
+        "loginLookbookUrl": {
+          "type": "string",
+          "maxLength": 450000
+        },
+        "khqrQrUrl": {
+          "type": "string",
+          "maxLength": 450000
+        },
+        "primaryColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "accentColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "promotion": {
+          "type": "object"
+        },
+        "footer": {
+          "type": "object"
+        },
+        "brandAnimation": {
+          "type": "object"
+        },
+        "telegramUsername": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "serviceHours": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["storeName", "tagline", "khqrMerchantName", "telegramUsername", "phone", "serviceHours", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin allowlist document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated customer profile containing PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 450000
+        },
+        "language": {
+          "type": "string",
+          "enum": ["km", "en"]
+        },
+        "paymentPreference": {
+          "type": "string",
+          "enum": ["KHQR", "COD"]
+        },
+        "accountStatus": {
+          "type": "string",
+          "enum": ["active", "suspended"]
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "phone", "email", "language", "paymentPreference", "updatedAt"]
+    },
+    "Address": {
+      "title": "Address",
+      "description": "Private shipping address owned by a single user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "isDefault": {
+          "type": "boolean"
+        },
+        "receiverName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "fullAddress": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "label", "isDefault", "receiverName", "phone", "fullAddress", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Shopping bag line item owned by a single user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "price": {
+          "type": "number"
+        },
+        "size": {
+          "type": "string",
+          "enum": ["S", "M", "L", "XL", "XXL"]
+        },
+        "colorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "colorHex": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 450000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "productId", "name", "price", "size", "colorName", "colorHex", "quantity", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved/favorited product reference owned by a single user.",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["productId", "ownerId", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order with payment method, shipping details, and fulfillment timeline.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "addressText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of up to 50 order line item summaries."
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "deliveryFee": {
+          "type": "number"
+        },
+        "discount": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["KHQR", "COD"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["awaiting_payment", "paid", "preparing", "shipping", "delivered"]
+        },
+        "createdAtLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "eta": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "courierName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "courierPhone": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "timeline": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "customerName",
+        "customerPhone",
+        "addressText",
+        "items",
+        "subtotal",
+        "deliveryFee",
+        "discount",
+        "total",
+        "paymentMethod",
+        "status",
+        "createdAtLabel",
+        "timeline",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "Category" },
+      "description": "Public storefront categories managed exclusively by admins."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "Product" },
+      "description": "Public storefront product catalog managed exclusively by admins."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "StoreSettings" },
+      "description": "Public storefront settings document (store) managed exclusively by admins."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "AdminRecord" },
+      "description": "Trusted admin allowlist records."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private customer profile with PII isolated to owner or admin."
+    },
+    "/users/{userId}/addresses/{addressId}": {
+      "schema": { "$ref": "Address" },
+      "description": "Private customer shipping addresses isolated to owner or admin."
+    },
+    "/users/{userId}/cart/{itemId}": {
+      "schema": { "$ref": "CartItem" },
+      "description": "Private shopping cart line items isolated to owner or admin."
+    },
+    "/users/{userId}/wishlist/{productId}": {
+      "schema": { "$ref": "WishlistItem" },
+      "description": "Private saved product references isolated to owner or admin."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "Order" },
+      "description": "Customer orders readable only by owner or admin; status transitions strictly enforced."
+    }
+  }
+}
